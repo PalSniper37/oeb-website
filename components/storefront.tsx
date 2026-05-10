@@ -118,13 +118,13 @@ export function Storefront({ products }: { products: Product[] }) {
     <main>
       <header className="hero" id="top">
         <nav className="nav">
-          <a className="brand" href="#top" aria-label="One Earth Beyond home">
+          <a className="brand" href="#top" aria-label="One Earth Living home">
             <img
-              alt="One Earth Beyond logo"
+              alt="One Earth Living logo"
               className="brand-logo"
-              src="/brand/one-earth-beyond-logo.png"
+              src="/brand/one-earth-living-logo.png"
             />
-            <span>One Earth Beyond</span>
+            <span>One Earth Living</span>
           </a>
           <div className="nav-links">
             <a href="#products">Catalog</a>
@@ -138,7 +138,7 @@ export function Storefront({ products }: { products: Product[] }) {
             <p className="eyebrow">Sustainable commerce for modern living</p>
             <h1>Buy beautifully made essentials with a lighter footprint.</h1>
             <p>
-              One Earth Beyond curates durable, low-waste products for homes, travel,
+              One Earth Living curates durable, low-waste products for homes, travel,
               wellness, and everyday rituals.
             </p>
             <div className="hero-actions">

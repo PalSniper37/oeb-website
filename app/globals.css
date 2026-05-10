@@ -894,6 +894,45 @@ button:disabled {
   grid-template-columns: minmax(0, 0.9fr) minmax(320px, 0.8fr);
 }
 
+.contact-section {
+  align-items: start;
+  display: grid;
+  gap: 32px;
+  grid-template-columns: minmax(0, 0.82fr) minmax(320px, 0.9fr);
+}
+
+.contact-form {
+  background: var(--mat-card);
+  border: 1px solid rgba(12, 23, 19, 0.12);
+  border-radius: 32px;
+  box-shadow: 0 22px 70px rgba(12, 23, 19, 0.1);
+  display: grid;
+  gap: 18px;
+  padding: clamp(22px, 4vw, 34px);
+}
+
+.contact-form label {
+  color: var(--mat-ink);
+  display: grid;
+  gap: 8px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(12, 23, 19, 0.16);
+  border-radius: 16px;
+  color: var(--mat-ink);
+  outline: none;
+  padding: 13px 14px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: rgba(15, 91, 63, 0.54);
+  box-shadow: 0 0 0 4px rgba(15, 91, 63, 0.1);
+}
+
 .planner-card {
   display: grid;
   gap: 22px;
@@ -1088,6 +1127,19 @@ button:disabled {
   width: 100%;
 }
 
+.founder-placeholder {
+  align-items: center;
+  aspect-ratio: 0.86;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(201, 240, 105, 0.36), transparent 20rem),
+    linear-gradient(135deg, rgba(72, 102, 60, 0.92), rgba(15, 91, 63, 0.84));
+  color: #f5f5dc;
+  display: flex;
+  font-size: clamp(4rem, 10vw, 8rem);
+  justify-content: center;
+  letter-spacing: -0.08em;
+}
+
 .founder-card div {
   padding: clamp(24px, 4vw, 38px);
 }
@@ -1108,7 +1160,8 @@ button:disabled {
   .materials-hero,
   .materials-section.split,
   .application-card,
-  .planner {
+  .planner,
+  .contact-section {
     grid-template-columns: 1fr;
   }
 

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Products | One Earth Materials",
-  description: "Explore NFC board product categories from One Earth Materials."
+  title: "Products | One Earth Living",
+  description: "Explore NFC board product categories from One Earth Living."
 };
 
 const productCategories = [
@@ -89,19 +89,20 @@ export default function ProductsPage() {
   return (
     <main className="materials-site products-site">
       <nav className="materials-nav">
-        <a className="materials-brand" href="/" aria-label="One Earth Materials home">
+        <a className="materials-brand" href="/" aria-label="One Earth Living home">
           <img
-            alt="One Earth Materials logo"
+            alt="One Earth Living logo"
             className="materials-brand-logo"
-            src="/brand/one-earth-beyond-logo.png"
+            src="/brand/one-earth-living-logo.png"
           />
-          <span>One Earth Materials</span>
+          <span>One Earth Living</span>
         </a>
         <div>
           <a href="/#performance">Performance</a>
           <a href="/products">Products</a>
           <a href="/#applications">Applications</a>
           <a href="/#planner">Planner</a>
+          <a href="/#contact">Contact</a>
           <a href="/about">About us</a>
         </div>
       </nav>

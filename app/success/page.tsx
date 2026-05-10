@@ -5,7 +5,7 @@ export default function SuccessPage() {
     <main className="status-page success-page">
       <div className="status-card">
         <p className="eyebrow">Payment complete</p>
-        <h1>Thank you for supporting One Earth Beyond.</h1>
+        <h1>Thank you for supporting One Earth Living.</h1>
         <p>
           Your order has been received. Stripe will send the payment receipt to the email
           used at checkout.

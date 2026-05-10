@@ -135,19 +135,20 @@ export function MaterialsSite() {
   return (
     <main className="materials-site">
       <nav className="materials-nav">
-        <a className="materials-brand" href="/" aria-label="One Earth Materials home">
+        <a className="materials-brand" href="/" aria-label="One Earth Living home">
           <img
-            alt="One Earth Materials logo"
+            alt="One Earth Living logo"
             className="materials-brand-logo"
-            src="/brand/one-earth-beyond-logo.png"
+            src="/brand/one-earth-living-logo.png"
           />
-          <span>One Earth Materials</span>
+          <span>One Earth Living</span>
         </a>
         <div>
           <a href="/#performance">Performance</a>
           <a href="/products">Products</a>
           <a href="/#applications">Applications</a>
           <a href="/#planner">Planner</a>
+          <a href="/#contact">Contact</a>
           <a href="/about">About us</a>
         </div>
       </nav>
@@ -327,8 +328,53 @@ export function MaterialsSite() {
         </div>
       </section>
 
+      <section className="materials-section contact-section" id="contact">
+        <div>
+          <p className="materials-eyebrow">Contact us</p>
+          <h2>Start a conversation about your next material specification.</h2>
+          <p>
+            Share your details and the One Earth Living team will follow up about{" "}
+            <strong>NFC board</strong> options, availability, and project fit.
+          </p>
+        </div>
+        <form
+          action="https://formsubmit.co/anjali.garad@oneearthbeyond.com"
+          className="contact-form"
+          method="POST"
+        >
+          <input name="_subject" type="hidden" value="One Earth Living website enquiry" />
+          <input name="_template" type="hidden" value="table" />
+          <input name="_captcha" type="hidden" value="false" />
+          <input name="_honey" style={{ display: "none" }} tabIndex={-1} />
+
+          <label>
+            Name
+            <input name="Name" placeholder="Your full name" required type="text" />
+          </label>
+          <label>
+            Contact Number
+            <input name="Contact Number" placeholder="+44 7000 000000" type="tel" />
+          </label>
+          <label>
+            Email Address
+            <input name="Email Address" placeholder="you@example.com" required type="email" />
+          </label>
+          <label>
+            Description
+            <textarea
+              name="Description"
+              placeholder="Tell us about your project, product interest, or specification needs."
+              rows={5}
+            />
+          </label>
+          <button className="materials-button primary" type="submit">
+            Submit
+          </button>
+        </form>
+      </section>
+
       <section className="materials-cta">
-        <p className="materials-eyebrow">One Earth Materials</p>
+        <p className="materials-eyebrow">One Earth Living</p>
         <h2>
           Specify <strong>NFC board</strong> for low-waste, high-performance interiors and
           exteriors.

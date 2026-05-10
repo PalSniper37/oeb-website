@@ -25,7 +25,7 @@ export const products: Product[] = [
     name: "Guardian Candle Gift Box",
     category: "Wellness",
     priceCents: 4200,
-    description: "A cozy gift moment with One Earth Beyond packaging and handmade candle holders.",
+    description: "A cozy gift moment with One Earth Living packaging and handmade candle holders.",
     impact: "Gift-ready packaging encourages reusable keepsakes over throwaway wrapping.",
     materials: "Ceramic candle holders, soy wax candles, keepsake box",
     imagePath: "/products/guardian-candle-gift-box.png"
@@ -85,7 +85,7 @@ export const products: Product[] = [
     name: "Signature Gift Packaging",
     category: "Lifestyle",
     priceCents: 2400,
-    description: "One Earth Beyond branded gift packaging with a handwritten note experience.",
+    description: "One Earth Living branded gift packaging with a handwritten note experience.",
     impact: "Premium reusable boxes turn packaging into part of the gift.",
     materials: "Recyclable rigid box, paper band, kraft note card",
     imagePath: "/products/signature-gift-packaging.png"

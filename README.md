@@ -1,4 +1,4 @@
-# One Earth Beyond
+# One Earth Living
 
 A full-stack sustainable e-commerce storefront built with Next.js and Stripe Checkout.
 

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "One Earth Materials",
+  title: "One Earth Living",
   description: "Sustainable NFC board materials for responsible interiors and exteriors.",
   icons: {
-    icon: "/brand/one-earth-beyond-logo.png",
-    apple: "/brand/one-earth-beyond-logo.png"
+    icon: "/brand/one-earth-living-logo.png",
+    apple: "/brand/one-earth-living-logo.png"
   }
 };
 

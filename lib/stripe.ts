@@ -13,7 +13,7 @@ export function getStripe() {
       // The SDK type union can lag behind the newest API version string.
       apiVersion: "2026-01-28.clover" as unknown as StripeConfig["apiVersion"],
       appInfo: {
-        name: "One Earth Beyond"
+        name: "One Earth Living"
       }
     });
   }
