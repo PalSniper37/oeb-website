@@ -6,10 +6,24 @@ type RangeKey = "neo" | "create" | "build";
 type ApplicationKey = "interiors" | "exteriors" | "surfaces" | "production";
 
 const performance = [
-  { label: "Water ready", value: "24 hr", detail: "Low absorption and swelling in lab tests" },
-  { label: "Fire response", value: "V0", detail: "Self-extinguishing performance in UL94 testing" },
-  { label: "Density", value: "800+", detail: "High fibre board density in Kg/CBM" },
-  { label: "STC", value: "40", detail: "Average sound transmission class from acoustic testing" }
+  {
+    label: "Sustainable material",
+    detail:
+      "With plywood sourcing often being unpredictable, NFC board presents a stable and superior option. It is a practical solution for those seeking dependable quality in their materials.",
+    image: "/materials/nfc-rice-husk-cross-section-to-board.png"
+  },
+  {
+    label: "Fire Resistant",
+    hideLabel: true,
+    detail: "",
+    image: "/materials/nfc-fire-resistant-repositioned.png"
+  },
+  {
+    label: "Waterproof",
+    detail:
+      "One of NFC board's standout features is its waterproof nature, making it especially suitable for moisture-prone environments and diverse outdoor projects.",
+    image: "/materials/nfc-water-droplets-wood.png"
+  }
 ];
 
 const featureCards = [
@@ -179,10 +193,13 @@ export function MaterialsSite() {
 
       <section className="materials-strip" id="performance">
         {performance.map((item) => (
-          <article key={item.label}>
-            <span>{item.value}</span>
-            <h2>{item.label}</h2>
-            <p>{item.detail}</p>
+          <article
+            className={item.image ? "image-performance-card" : undefined}
+            key={item.label}
+            style={item.image ? { backgroundImage: `url(${item.image})` } : undefined}
+          >
+            {item.hideLabel ? null : <h2>{item.label}</h2>}
+            {item.detail ? <p>{item.detail}</p> : null}
           </article>
         ))}
       </section>
