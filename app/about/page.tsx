@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MaterialsNav } from "@/components/materials-nav";
 
 export const metadata: Metadata = {
   title: "About Us | One Earth Living",
@@ -8,25 +9,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="materials-site about-site">
-      <nav className="materials-nav is-scrolled">
-        <a className="materials-brand" href="/" aria-label="One Earth Living home">
-          <img
-            alt="One Earth Living logo"
-            className="materials-brand-logo"
-            src="/brand/one-earth-living-logo.png"
-          />
-          <span>ONE EARTH LIVING</span>
-        </a>
-        <div>
-          <a href="/#performance">Performance</a>
-          <a href="/products">Products</a>
-          <a href="/thermoforming">Thermoforming</a>
-          <a href="/#applications">Applications</a>
-          <a href="/#planner">Planner</a>
-          <a href="/#contact">Contact</a>
-          <a href="/about">About us</a>
-        </div>
-      </nav>
+      <MaterialsNav />
 
       <section className="about-hero">
         <p className="materials-eyebrow">About us</p>

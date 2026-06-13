@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { categories, formatPrice, type Product } from "@/lib/products";
+import { useLocalStorage } from "@/lib/hooks/use-local-storage";
 
 type CartItem = {
   product: Product;
@@ -22,31 +23,10 @@ const defaultProfile: Profile = {
 
 export function Storefront({ products }: { products: Product[] }) {
   const [selectedCategory, setSelectedCategory] = useState<(typeof categories)[number]>("All");
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [profile, setProfile] = useState<Profile>(defaultProfile);
+  const [cart, setCart] = useLocalStorage<CartItem[]>("one-earth-cart", []);
+  const [profile, setProfile] = useLocalStorage<Profile>("one-earth-profile", defaultProfile);
   const [checkoutError, setCheckoutError] = useState("");
   const [isCheckingOut, setIsCheckingOut] = useState(false);
-
-  useEffect(() => {
-    const storedCart = window.localStorage.getItem("one-earth-cart");
-    const storedProfile = window.localStorage.getItem("one-earth-profile");
-
-    if (storedCart) {
-      setCart(JSON.parse(storedCart) as CartItem[]);
-    }
-
-    if (storedProfile) {
-      setProfile(JSON.parse(storedProfile) as Profile);
-    }
-  }, []);
-
-  useEffect(() => {
-    window.localStorage.setItem("one-earth-cart", JSON.stringify(cart));
-  }, [cart]);
-
-  useEffect(() => {
-    window.localStorage.setItem("one-earth-profile", JSON.stringify(profile));
-  }, [profile]);
 
   const filteredProducts = useMemo(() => {
     if (selectedCategory === "All") {

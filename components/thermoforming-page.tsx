@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MaterialsNav } from "@/components/materials-nav";
 
 const thermoVideos = [
   { mp4: "/videos/thermo1.mp4", mov: "/videos/thermo1.mov" },
@@ -102,25 +103,7 @@ function ThermoVideoSequence() {
 export function ThermoformingPage() {
   return (
     <main className="materials-site thermoforming-site">
-      <nav className="materials-nav is-scrolled">
-        <a className="materials-brand" href="/" aria-label="One Earth Living home">
-          <img
-            alt="One Earth Living logo"
-            className="materials-brand-logo"
-            src="/brand/one-earth-living-logo.png"
-          />
-          <span>ONE EARTH LIVING</span>
-        </a>
-        <div>
-          <a href="/#performance">Performance</a>
-          <a href="/products">Products</a>
-          <a href="/thermoforming">Thermoforming</a>
-          <a href="/#applications">Applications</a>
-          <a href="/#planner">Planner</a>
-          <a href="/#contact">Contact</a>
-          <a href="/about">About us</a>
-        </div>
-      </nav>
+      <MaterialsNav />
 
       <section className="thermo-intro-full" aria-labelledby="thermoforming-heading">
         <div className="thermo-intro-inner">
