@@ -8,19 +8,36 @@ type CheckoutItem = {
 };
 
 export async function POST(request: Request) {
-  try {
-    const { items } = (await request.json()) as { items?: CheckoutItem[] };
+  let items: CheckoutItem[];
 
-    if (!items?.length) {
+  try {
+    const body = (await request.json()) as { items?: unknown };
+    if (!Array.isArray(body.items) || body.items.length === 0) {
       return NextResponse.json({ error: "Cart is empty." }, { status: 400 });
     }
+    items = body.items as CheckoutItem[];
+  } catch {
+    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+  }
 
+  for (const item of items) {
+    if (typeof item.id !== "string" || !item.id) {
+      return NextResponse.json({ error: "Each cart item must have a valid product id." }, { status: 400 });
+    }
+    if (typeof item.quantity !== "number" || !Number.isFinite(item.quantity) || item.quantity < 1) {
+      return NextResponse.json(
+        { error: `Invalid quantity for product "${item.id}".` },
+        { status: 400 }
+      );
+    }
+    if (!getProductById(item.id)) {
+      return NextResponse.json({ error: `Unknown product: ${item.id}` }, { status: 400 });
+    }
+  }
+
+  try {
     const lineItems = items.map((item) => {
-      const product = getProductById(item.id);
-
-      if (!product) {
-        throw new Error(`Unknown product: ${item.id}`);
-      }
+      const product = getProductById(item.id)!;
 
       return {
         quantity: Math.max(1, Math.min(item.quantity, 20)),
@@ -55,6 +72,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ url: session.url });
   } catch (error) {
+    console.error("Stripe checkout session creation failed:", error);
     const message = error instanceof Error ? error.message : "Unable to create checkout session.";
     return NextResponse.json({ error: message }, { status: 500 });
   }
