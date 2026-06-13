@@ -356,7 +356,7 @@ export function MaterialsSite() {
         >
           <input name="_subject" type="hidden" value="One Earth Living website enquiry" />
           <input name="_template" type="hidden" value="table" />
-          <input name="_captcha" type="hidden" value="false" />
+          <input name="_captcha" type="hidden" value="true" />
           <input name="_honey" style={{ display: "none" }} tabIndex={-1} />
 
           <label>

@@ -28,15 +28,24 @@ export function Storefront({ products }: { products: Product[] }) {
   const [isCheckingOut, setIsCheckingOut] = useState(false);
 
   useEffect(() => {
-    const storedCart = window.localStorage.getItem("one-earth-cart");
-    const storedProfile = window.localStorage.getItem("one-earth-profile");
-
-    if (storedCart) {
-      setCart(JSON.parse(storedCart) as CartItem[]);
+    try {
+      const storedCart = window.localStorage.getItem("one-earth-cart");
+      if (storedCart) {
+        const parsed: unknown = JSON.parse(storedCart);
+        if (Array.isArray(parsed)) setCart(parsed as CartItem[]);
+      }
+    } catch {
+      window.localStorage.removeItem("one-earth-cart");
     }
 
-    if (storedProfile) {
-      setProfile(JSON.parse(storedProfile) as Profile);
+    try {
+      const storedProfile = window.localStorage.getItem("one-earth-profile");
+      if (storedProfile) {
+        const parsed: unknown = JSON.parse(storedProfile);
+        if (typeof parsed === "object" && parsed !== null) setProfile(parsed as Profile);
+      }
+    } catch {
+      window.localStorage.removeItem("one-earth-profile");
     }
   }, []);
 
