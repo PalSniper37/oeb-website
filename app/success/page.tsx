@@ -1,19 +1,13 @@
-import Link from "next/link";
+import { StatusCard } from "@/components/status-card";
 
 export default function SuccessPage() {
   return (
-    <main className="status-page success-page">
-      <div className="status-card">
-        <p className="eyebrow">Payment complete</p>
-        <h1>Thank you for supporting One Earth Living.</h1>
-        <p>
-          Your order has been received. Stripe will send the payment receipt to the email
-          used at checkout.
-        </p>
-        <Link className="button primary-button" href="/">
-          Continue shopping
-        </Link>
-      </div>
-    </main>
+    <StatusCard
+      variant="success"
+      eyebrow="Payment complete"
+      heading="Thank you for supporting One Earth Living."
+      message="Your order has been received. Stripe will send the payment receipt to the email used at checkout."
+      linkLabel="Continue shopping"
+    />
   );
 }

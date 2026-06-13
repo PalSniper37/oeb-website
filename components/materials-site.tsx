@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { MaterialsNav } from "@/components/materials-nav";
+import { useScrolled } from "@/lib/hooks/use-scrolled";
 
 type RangeKey = "neo" | "create" | "build";
 type ApplicationKey = "interiors" | "exteriors" | "surfaces" | "production";
@@ -117,18 +119,11 @@ const applications: Record<
 };
 
 export function MaterialsSite() {
-  const [scrolled, setScrolled] = useState(false);
+  const scrolled = useScrolled();
   const [range, setRange] = useState<RangeKey>("create");
   const [application, setApplication] = useState<ApplicationKey>("exteriors");
   const [area, setArea] = useState(120);
   const [thickness, setThickness] = useState(18);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const boardEstimate = useMemo(() => {
     const boardArea = 8 * 4;
@@ -140,25 +135,7 @@ export function MaterialsSite() {
 
   return (
     <main className="materials-site">
-      <nav className={`materials-nav${scrolled ? " is-scrolled" : ""}`}>
-        <a className="materials-brand" href="/" aria-label="One Earth Living home">
-          <img
-            alt="One Earth Living logo"
-            className="materials-brand-logo"
-            src="/brand/one-earth-living-logo.png"
-          />
-          <span>ONE EARTH LIVING</span>
-        </a>
-        <div>
-          <a href="/#performance">Performance</a>
-          <a href="/products">Products</a>
-          <a href="/thermoforming">Thermoforming</a>
-          <a href="/#applications">Applications</a>
-          <a href="/#planner">Planner</a>
-          <a href="/#contact">Contact</a>
-          <a href="/about">About us</a>
-        </div>
-      </nav>
+      <MaterialsNav scrolled={scrolled} />
 
       <section className="materials-hero" id="materials-top">
         <div className="materials-hero-copy">
