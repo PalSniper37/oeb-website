@@ -27,7 +27,8 @@ export async function sendOtpEmail(to: string, code: string) {
     return { delivered: false as const, code };
   }
 
-  await client.emails.send({
+  console.log(`[brochure] sending OTP to=${to} from=${FROM}`);
+  const sendResult = await client.emails.send({
     from: FROM,
     to,
     subject: "Your One Earth Living brochure code",
@@ -42,6 +43,10 @@ export async function sendOtpEmail(to: string, code: string) {
     text: `Your One Earth Living brochure verification code is ${code}. It expires in 10 minutes.`
   });
 
+  console.log(`[brochure] OTP send result id=${sendResult.data?.id} error=${JSON.stringify(sendResult.error)}`);
+  if (sendResult.error) {
+    throw new Error(`Resend error: ${sendResult.error.message}`);
+  }
   return { delivered: true as const };
 }
 
