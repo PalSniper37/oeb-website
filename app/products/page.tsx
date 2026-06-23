@@ -98,6 +98,7 @@ export default function ProductsPage() {
           <a href="/#planner">Planner</a>
           <a href="/#contact">Contact</a>
           <a href="/about">About us</a>
+          <a className="materials-nav-cta" href="/brochure">Get brochure</a>
         </div>
       </nav>
 
