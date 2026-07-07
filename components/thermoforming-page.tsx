@@ -29,7 +29,9 @@ function ThermoVideoSequence() {
       return;
     }
     video.load();
-    void video.play().catch(() => undefined);
+    void video.play().catch((error: unknown) => {
+      console.warn("Video autoplay was prevented:", error);
+    });
   }, [activeIndex]);
 
   const handleEnded = () => {

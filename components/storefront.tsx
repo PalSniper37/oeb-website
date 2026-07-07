@@ -28,24 +28,41 @@ export function Storefront({ products }: { products: Product[] }) {
   const [isCheckingOut, setIsCheckingOut] = useState(false);
 
   useEffect(() => {
-    const storedCart = window.localStorage.getItem("one-earth-cart");
-    const storedProfile = window.localStorage.getItem("one-earth-profile");
-
-    if (storedCart) {
-      setCart(JSON.parse(storedCart) as CartItem[]);
+    try {
+      const storedCart = window.localStorage.getItem("one-earth-cart");
+      if (storedCart) {
+        setCart(JSON.parse(storedCart) as CartItem[]);
+      }
+    } catch (error) {
+      console.error("Failed to restore cart from localStorage:", error);
+      window.localStorage.removeItem("one-earth-cart");
     }
 
-    if (storedProfile) {
-      setProfile(JSON.parse(storedProfile) as Profile);
+    try {
+      const storedProfile = window.localStorage.getItem("one-earth-profile");
+      if (storedProfile) {
+        setProfile(JSON.parse(storedProfile) as Profile);
+      }
+    } catch (error) {
+      console.error("Failed to restore profile from localStorage:", error);
+      window.localStorage.removeItem("one-earth-profile");
     }
   }, []);
 
   useEffect(() => {
-    window.localStorage.setItem("one-earth-cart", JSON.stringify(cart));
+    try {
+      window.localStorage.setItem("one-earth-cart", JSON.stringify(cart));
+    } catch (error) {
+      console.error("Failed to persist cart to localStorage:", error);
+    }
   }, [cart]);
 
   useEffect(() => {
-    window.localStorage.setItem("one-earth-profile", JSON.stringify(profile));
+    try {
+      window.localStorage.setItem("one-earth-profile", JSON.stringify(profile));
+    } catch (error) {
+      console.error("Failed to persist profile to localStorage:", error);
+    }
   }, [profile]);
 
   const filteredProducts = useMemo(() => {
