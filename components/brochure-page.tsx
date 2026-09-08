@@ -6,7 +6,6 @@ type Step = "details" | "verify" | "ready";
 
 const NAV_LINKS = [
   { href: "/#performance", label: "Performance" },
-  { href: "/products", label: "Products" },
   { href: "/thermoforming", label: "Thermoforming" },
   { href: "/#applications", label: "Applications" },
   { href: "/#planner", label: "Planner" },
@@ -102,9 +101,9 @@ export function BrochurePage() {
           <p className="materials-eyebrow">Resource library</p>
           <h1>Get the NFC board brochure</h1>
           <p>
-            The full <strong>One Earth Living</strong> NFC board brochure covers the Neo,
-            Create, and Build ranges, technical specifications, finishes, and real-world
-            applications. Verify your email and the PDF is yours to download.
+            The full <strong>One Earth Living</strong> NFC board brochure covers technical
+            specifications, finishes, and real-world applications. Verify your email and the
+            PDF is yours to download.
           </p>
           <ul className="brochure-points">
             <li>Complete range and thickness guide</li>

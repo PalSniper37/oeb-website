@@ -19,7 +19,6 @@ export default function AboutPage() {
         </a>
         <div>
           <a href="/#performance">Performance</a>
-          <a href="/products">Products</a>
           <a href="/thermoforming">Thermoforming</a>
           <a href="/#applications">Applications</a>
           <a href="/#planner">Planner</a>

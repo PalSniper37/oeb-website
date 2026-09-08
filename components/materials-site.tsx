@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-type RangeKey = "neo" | "create" | "build";
 type ApplicationKey = "interiors" | "exteriors" | "surfaces" | "production";
 
 const performance: Array<{
@@ -48,39 +47,6 @@ const featureCards = [
   }
 ];
 
-const ranges: Record<
-  RangeKey,
-  {
-    name: string;
-    density: string;
-    use: string;
-    support: string;
-    thickness: string;
-  }
-> = {
-  neo: {
-    name: "Neo",
-    density: "625+ Kg/CBM",
-    use: "Lightweight interior partitions, ceilings, shutters, display systems, and dry furniture.",
-    support: "Use closer framing for large panels. Typical 12 mm grid guidance starts near 250 mm.",
-    thickness: "6, 8, 12, 15/16, 18, 20, and 25 mm"
-  },
-  create: {
-    name: "Create",
-    density: "725+ Kg/CBM",
-    use: "Cabinetry, wardrobes, wall panels, kitchens, bathrooms, and design-led interior buildouts.",
-    support: "Balanced span performance for panels and shutters. Typical 12 mm grid guidance starts near 300 mm.",
-    thickness: "6, 8, 12, 15/16, 18, 20, and 25 mm"
-  },
-  build: {
-    name: "Build",
-    density: "825+ Kg/CBM",
-    use: "Exterior furniture, decks, pergolas, doors, pool areas, cladding, fences, and high exposure zones.",
-    support: "Use for stronger, all-weather applications. Typical 12 mm grid guidance starts near 450 mm.",
-    thickness: "8, 12, 15/16, 18, 20, 25, 28, and 30 mm"
-  }
-};
-
 const applications: Record<
   ApplicationKey,
   {
@@ -118,7 +84,6 @@ const applications: Record<
 
 export function MaterialsSite() {
   const [scrolled, setScrolled] = useState(false);
-  const [range, setRange] = useState<RangeKey>("create");
   const [application, setApplication] = useState<ApplicationKey>("exteriors");
   const [area, setArea] = useState(120);
   const [thickness, setThickness] = useState(18);
@@ -135,7 +100,6 @@ export function MaterialsSite() {
     return Math.ceil(area / boardArea);
   }, [area]);
 
-  const selectedRange = ranges[range];
   const selectedApplication = applications[application];
 
   return (
@@ -151,7 +115,6 @@ export function MaterialsSite() {
         </a>
         <div>
           <a href="/#performance">Performance</a>
-          <a href="/products">Products</a>
           <a href="/thermoforming">Thermoforming</a>
           <a href="/#applications">Applications</a>
           <a href="/#planner">Planner</a>
@@ -177,9 +140,6 @@ export function MaterialsSite() {
           <div className="materials-actions">
             <a className="materials-button primary" href="#planner">
               Plan a project
-            </a>
-            <a className="materials-button ghost" href="/products">
-              Explore products
             </a>
           </div>
         </div>
@@ -234,34 +194,6 @@ export function MaterialsSite() {
             </article>
           ))}
         </div>
-      </section>
-
-      <section className="materials-section range-lab">
-        <div className="section-kicker">
-          <p className="materials-eyebrow">Interactive range selector</p>
-          <h2>Choose from the board family for the job.</h2>
-        </div>
-        <div className="range-controls" aria-label="Choose an NFC board range">
-          {(Object.keys(ranges) as RangeKey[]).map((key) => (
-            <button
-              className={range === key ? "active" : ""}
-              key={key}
-              onClick={() => setRange(key)}
-              type="button"
-            >
-              {ranges[key].name}
-            </button>
-          ))}
-        </div>
-        <article className="range-card">
-          <div>
-            <span>{selectedRange.density}</span>
-            <h3>{selectedRange.name} range</h3>
-          </div>
-          <p>{selectedRange.use}</p>
-          <p>{selectedRange.support}</p>
-          <p className="range-detail">Thickness options: {selectedRange.thickness}</p>
-        </article>
       </section>
 
       <section className="materials-section applications" id="applications">
